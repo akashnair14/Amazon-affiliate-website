@@ -1,26 +1,173 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-border: var(--border);
+  --color-border-hover: var(--border-hover);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-surface-dim: var(--surface-dim);
+  --font-heading: var(--font-heading);
+  --font-body: var(--font-body);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+:root {
+  /* Ultra-high contrast editorial light mode with Vermilion */
+  --background: #F4F4F0;
+  --foreground: #080808;
+  --card: #FFFFFF;
+  --card-foreground: #080808;
+  --border: #DCDCD3;
+  --border-hover: #BABCBA;
+  --accent: #FF3300;
+  --accent-hover: #CC2900;
+  --accent-foreground: #FFFFFF;
+  --surface-dim: #E8E8E3;
+}
+
+.dark {
+  /* Vantablack abyssal dark mode with Acid Green accents */
+  --background: #050505;
+  --foreground: #F2F4F3;
+  --card: #101010;
+  --card-foreground: #F2F4F3;
+  --border: #252525;
+  --border-hover: #3D3D3D;
+  --accent: #CEFF00;
+  --accent-hover: #AADD00;
+  --accent-foreground: #050505;
+  --surface-dim: #161616;
 }
 
 body {
-  background: var(--background);
+  background-color: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-body), sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+.font-heading {
+  font-family: var(--font-heading), sans-serif;
+  text-transform: uppercase;
+  letter-spacing: -0.04em;
+}
+
+@layer utilities {
+  .shadow-neo {
+    box-shadow: 6px 6px 0px 0px var(--border);
+  }
+
+  .shadow-neo-hover {
+    box-shadow: 6px 6px 0px 0px var(--accent);
+  }
+
+  .shadow-neo-active {
+    box-shadow: 2px 2px 0px 0px var(--accent);
+  }
+
+  .noise-overlay {
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+    opacity: 0.04;
+    mix-blend-mode: multiply;
+  }
+
+  .dark .noise-overlay {
+    opacity: 0.06;
+    mix-blend-mode: overlay;
+  }
+
+  .glass-card {
+    background-color: color-mix(in srgb, var(--card) 85%, transparent);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+  }
+}
+
+/* 
+  HIGH IMPACT MOTION PHILOSOPHY
+  A distinctive orchestrated sequence for page load
+*/
+@keyframes curtainReveal {
+  0% {
+    clip-path: polygon(0 100%, 100% 100%, 100% 100%, 0% 100%);
+    transform: translateY(40px) scale(0.96);
+    opacity: 0;
+  }
+
+  100% {
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 0% 100%);
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes slideLineReveal {
+  0% {
+    transform: scaleX(0);
+    transform-origin: left;
+  }
+
+  100% {
+    transform: scaleX(1);
+    transform-origin: left;
+  }
+}
+
+.animate-entrance {
+  animation: curtainReveal 1s cubic-bezier(0.19, 1, 0.22, 1) forwards;
+  opacity: 0;
+}
+
+.animate-line {
+  animation: slideLineReveal 1.2s cubic-bezier(0.19, 1, 0.22, 1) forwards;
+  transform: scaleX(0);
+}
+
+.delay-100 {
+  animation-delay: 100ms;
+}
+
+.delay-200 {
+  animation-delay: 200ms;
+}
+
+.delay-300 {
+  animation-delay: 300ms;
+}
+
+.delay-400 {
+  animation-delay: 400ms;
+}
+
+.delay-500 {
+  animation-delay: 500ms;
+}
+
+.delay-600 {
+  animation-delay: 600ms;
+}
+
+.delay-700 {
+  animation-delay: 700ms;
+}
+
+.delay-800 {
+  animation-delay: 800ms;
+}
+
+/* Remove default soft transitions for a snappier, brutalist feel */
+.transition-crisp {
+  transition-property: all;
+  transition-timing-function: cubic-bezier(0.25, 1, 0.5, 1);
+  transition-duration: 300ms;
 }
