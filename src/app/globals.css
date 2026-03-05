@@ -16,6 +16,7 @@
 }
 
 :root {
+  scroll-behavior: smooth;
   /* Ultra-high contrast editorial light mode with Vermilion */
   --background: #F4F4F0;
   --foreground: #080808;

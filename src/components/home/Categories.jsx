@@ -1,15 +1,19 @@
 import Link from "next/link";
-import { Monitor, Home, Coffee, Dumbbell, Headphones, Compass, Watch, Briefcase } from "lucide-react";
+import { Monitor, Home, Smartphone, Tv, Shirt, Sparkles, Dumbbell, Baby, Car, Book, Layout, ShoppingCart } from "lucide-react";
 
 const categoryIcons = {
+    Smartphone,
     Monitor,
+    Tv,
+    Shirt,
     Home,
-    Coffee,
+    Sparkles,
     Dumbbell,
-    Headphones,
-    Compass,
-    Watch,
-    Briefcase
+    Baby,
+    Car,
+    Book,
+    Layout,
+    ShoppingCart
 };
 
 export default function Categories({ categories }) {

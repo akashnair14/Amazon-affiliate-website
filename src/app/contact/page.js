@@ -8,15 +8,15 @@ export default function ContactPage() {
 
     const handleSubmit = async (e) => {
         e.preventDefault();
-        setStatus("loading");
+        const formData = new FormData(e.target);
 
-        // This is where you would wire up Formspree, Resend, or your Next.js API route.
-        // Example for Formspree:
-        // await fetch("https://formspree.io/f/YOUR_FORM_ID", {
-        //     method: "POST",
-        //     body: new FormData(e.target),
-        //     headers: { 'Accept': 'application/json' }
-        // });
+        // Spam prevention: Check honeypot
+        if (formData.get("bot-field")) {
+            console.warn("Bot detected.");
+            return;
+        }
+
+        setStatus("loading");
 
         // Simulating network request for now
         setTimeout(() => {
@@ -58,6 +58,10 @@ export default function ContactPage() {
                     </div>
                 ) : (
                     <form onSubmit={handleSubmit} className="flex flex-col gap-8 bg-card border-4 border-foreground p-8 md:p-12 shadow-neo animate-entrance delay-200">
+                        {/* Honeypot field for spam prevention */}
+                        <div className="hidden" aria-hidden="true">
+                            <input type="text" name="bot-field" tabIndex="-1" autoComplete="off" />
+                        </div>
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
                             <div className="flex flex-col gap-2">
                                 <label htmlFor="name" className="font-heading text-xl uppercase tracking-tighter text-foreground">First Name</label>

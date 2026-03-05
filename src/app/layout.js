@@ -20,10 +20,37 @@ const urbanist = Urbanist({
 
 export const metadata = {
   title: {
-    default: "PrimePicks — The Curated Collection",
+    default: "PrimePicks — The Curated Amazon Collection",
     template: "%s | PrimePicks",
   },
-  description: "An editorial catalogue of highly curated, exceptional Amazon finds.",
+  description: "An editorial catalogue of highly curated, and premium Amazon finds. Discover hand-picked gear with verified logs.",
+  keywords: ["Amazon Finds", "Curated Products", "Tech Gadgets", "Premium Home Gear"],
+  authors: [{ name: "PrimePicks Team" }],
+  creator: "PrimePicks",
+  publisher: "PrimePicks",
+  robots: "index, follow",
+  openGraph: {
+    type: "website",
+    locale: "en_IE",
+    url: "https://primepicks.com",
+    siteName: "PrimePicks",
+    title: "PrimePicks — The Curated Amazon Collection",
+    description: "An editorial catalogue of highly curated, and premium Amazon finds.",
+    images: [
+      {
+        url: "/og-image.png",
+        width: 1200,
+        height: 630,
+        alt: "PrimePicks",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "PrimePicks — Curated Amazon Collection",
+    description: "Hand-picked Amazon gear.",
+    images: ["/og-image.png"],
+  },
 };
 
 export default function RootLayout({ children }) {

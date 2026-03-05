@@ -8,7 +8,7 @@ export default function ProductCard({ product }) {
             {/* Price Tag Flag */}
             <div className="absolute -top-4 -right-4 bg-accent p-3 border-[3px] border-foreground z-10 rotate-3 group-hover:rotate-[12deg] transition-crisp">
                 <span className="font-heading text-sm font-black text-background tracking-widest px-1">
-                    VERIFY
+                    SHOP
                 </span>
             </div>
 
@@ -28,8 +28,8 @@ export default function ProductCard({ product }) {
             )}
 
             {/* Image Container */}
-            <div className="relative aspect-square w-full bg-surface-dim dark:bg-[#F4F4F0] p-8 flex items-center justify-center border-b-[3px] border-border group-hover:border-foreground transition-crisp">
-                <div className="relative w-full h-full mix-blend-multiply filter grayscale group-hover:grayscale-0 group-hover:scale-110 transition-all duration-700 pointer-events-none">
+            <div className="relative aspect-[4/3] w-full bg-surface-dim dark:bg-[#F4F4F0] p-4 flex items-center justify-center border-b-[3px] border-border group-hover:border-foreground transition-crisp">
+                <div className="relative w-full h-full mix-blend-multiply transition-all duration-700 pointer-events-none lg:grayscale group-hover:grayscale-0 group-hover:scale-110">
                     <Image
                         src={product.image}
                         alt={product.title}
@@ -41,8 +41,8 @@ export default function ProductCard({ product }) {
             </div>
 
             {/* Content */}
-            <div className="flex flex-col flex-1 p-6 bg-card">
-                <div className="flex items-center justify-between mb-4 pb-4 border-b-2 border-border border-dashed">
+            <div className="flex flex-col flex-1 p-4 bg-card">
+                <div className="flex items-center justify-between mb-3 pb-3 border-b-2 border-border border-dashed">
                     <span className="font-heading text-xs tracking-widest text-foreground/50 uppercase">
                         {product.category || "INDEX"}
                     </span>
@@ -53,22 +53,22 @@ export default function ProductCard({ product }) {
                     </div>
                 </div>
 
-                <Link href={`/product/${product.id}`} className="mb-4">
-                    <h3 className="font-heading text-xl md:text-2xl leading-[1.1] text-foreground lowercase hover:text-accent transition-colors">
+                <Link href={`/product/${product.id}`} className="mb-2">
+                    <h3 className="font-heading text-lg md:text-xl leading-[1.1] text-foreground lowercase hover:text-accent transition-colors line-clamp-2">
                         {product.title}
                     </h3>
                 </Link>
 
                 {/* Action Block */}
-                <div className="mt-auto pt-6">
+                <div className="mt-auto pt-2">
                     <a
                         href={product.affiliateLink}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="group/btn flex items-center justify-between w-full bg-surface-dim hover:bg-accent border-2 border-foreground p-4 transition-crisp"
+                        className="group/btn flex items-center justify-between w-full bg-surface-dim hover:bg-accent border-2 border-foreground p-3 transition-crisp"
                     >
                         <span className="font-heading tracking-widest text-sm text-foreground group-hover/btn:text-background transition-colors">
-                            ACQUIRE VIA AMAZON
+                            BUY ON AMAZON
                         </span>
                         <ExternalLink className="w-5 h-5 text-foreground group-hover/btn:text-background group-hover/btn:-translate-y-1 group-hover/btn:translate-x-1 transition-transform" />
                     </a>

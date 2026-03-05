@@ -4,12 +4,13 @@ import { ShoppingBag } from "lucide-react";
 export default function Footer() {
     const footerLinks = [
         {
-            title: "Categories",
+            title: "Departments",
             links: [
-                { name: "Tech & Gadgets", href: "/category/tech" },
-                { name: "Home Essentials", href: "/category/home" },
-                { name: "Kitchen & Dining", href: "/category/kitchen" },
-                { name: "Health & Fitness", href: "/category/fitness" },
+                { name: "Mobiles & Tech", href: "/category/mobiles" },
+                { name: "Electronics", href: "/category/electronics" },
+                { name: "Home & Kitchen", href: "/category/home-kitchen" },
+                { name: "Fashion Index", href: "/category/fashion" },
+                { name: "Sports & Fitness", href: "/category/sports-fitness" },
             ]
         },
         {
